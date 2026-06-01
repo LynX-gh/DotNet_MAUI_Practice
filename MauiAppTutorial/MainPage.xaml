@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppTutorial.MainPage"
+             Title="Grade Calculator">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,50"
+            Spacing="25"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Grade Calculator"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" 
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Convert your numeric grade to letter grade"
+                FontSize="16"
+                TextColor="Gray"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+
+            <VerticalStackLayout Spacing="10" Margin="0,30,0,0">
+                <Label
+                    Text="Enter Numeric Grade (0-100):"
+                    FontSize="16"
+                    FontAttributes="Bold" />
+
+                <Entry
+                    x:Name="GradeInput"
+                    Text="{Binding GradeInput}"
+                    Placeholder="Enter grade"
+                    PlaceholderColor="LightGray"
+                    Keyboard="Numeric"
+                    FontSize="18"
+                    HeightRequest="50"
+                    SemanticProperties.Description="Enter numeric grade"
+                    ReturnCommand="{Binding CalculateCommand}"/>
+            </VerticalStackLayout>
+
+            <Button
+                x:Name="CalculateBtn"
+                Text="Calculate Grade" 
+                SemanticProperties.Hint="Convert numeric grade to letter grade"
+                Command="{Binding CalculateCommand}"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                CornerRadius="8"
+                HeightRequest="50"
+                FontSize="18"
+                Margin="0,20,0,0" />
+
+            <Border 
+                Padding="20"
+                BackgroundColor="#F3F3F3"
+                StrokeThickness="1"
+                Stroke="#E0E0E0"
+                StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Your Letter Grade:"
+                        FontSize="16"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        x:Name="LetterGradeOutput"
+                        Text="{Binding LetterGradeOutput}"
+                        FontSize="48"
+                        FontAttributes="Bold"
+                        TextColor="#512BD4"
+                        HorizontalOptions="Center" 
+                        SemanticProperties.Description="Letter grade result" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                x:Name="GradeDescriptionLabel"
+                Text="{Binding GradeDescription}"
+                FontSize="14"
+                TextColor="Gray"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
+
+
